@@ -11,7 +11,7 @@ let button = dropzone.querySelector("button");
 let input = dropzone.querySelector("input");
 
 const API_URL = "https://api.remove.bg/v1.0/removebg"; // Địa chỉ API của remove.bg
-const API_KEY = "J5dHJCP2Yu9bokrx8B1tXptr"; // API Key
+const API_KEY = process.env.REMOVEBG_API_KEY; // API Key
 
 let removeButton = document.querySelector(".remove-button");
 let retryButton = document.querySelector(".retry-button");

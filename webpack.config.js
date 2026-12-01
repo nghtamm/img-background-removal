@@ -1,8 +1,13 @@
 import { resolve, dirname } from "path";
 import { fileURLToPath } from "url";
+import { existsSync } from "fs";
+import webpack from "webpack";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
+
+const env = resolve(__dirname, ".env");
+if (existsSync(env)) process.loadEnvFile(env);
 
 const config = {
     entry: {
@@ -15,6 +20,9 @@ const config = {
         filename: "[name].bundle.js",
     },
     devtool: "eval-source-map",
+    plugins: [
+        new webpack.EnvironmentPlugin(["REMOVEBG_API_KEY"]),
+    ],
 };
 
 export default config;
